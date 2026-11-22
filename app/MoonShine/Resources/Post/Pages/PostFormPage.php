@@ -15,6 +15,7 @@ use MoonShine\UI\Components\FormBuilder;
 use MoonShine\UI\Components\Layout\Box;
 use MoonShine\UI\Fields\ID;
 use MoonShine\UI\Fields\Checkbox;
+use MoonShine\UI\Fields\Date;
 use Throwable;
 use VI\MoonShineSpatieTranslatable\Fields\Translatable;
 
@@ -34,7 +35,8 @@ class PostFormPage extends FormPage
                 Translatable::make('Title', 'title')
                     ->priorityLanguages(['en', 'ru']),
                 Translatable::make('Content', 'content')->tinyMce()->priorityLanguages(['en', 'ru']),
-                Checkbox::make('Опубликовано', 'published'),
+                Checkbox::make('Published', 'published'),
+                Date::make('Date', 'created_at')
 
                 // TinyMce::make('Текст', 'content')->locale('ru')->addOption('sandbox_iframes_exclusions', 'vkvideo.ru'),
             ]),

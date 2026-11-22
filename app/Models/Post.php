@@ -26,4 +26,9 @@ class Post extends Model
     {
         return 'slug';
     }
+
+    protected function casts(): array
+    {
+        return ['published' => 'boolean'];
+    }
 }

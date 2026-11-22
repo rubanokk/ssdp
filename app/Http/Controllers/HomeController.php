@@ -13,7 +13,7 @@ class HomeController extends Controller
 {
     public function index(): View
     {
-        $posts = Post::where('published', '=', true)->limit(2)->get();
+        $posts = Post::orderBy('created_at', 'DESC')->where('published', '=', true)->limit(2)->get();
         $practices = Practice::where('published', '=', true)->get();
         $people = Person::where('published', '=', true)->get();
         $textAbout = Page::where('slug', '=', 'about')->first();

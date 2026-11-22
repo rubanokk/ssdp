@@ -15,7 +15,7 @@ use App\MoonShine\Resources\Post\PostResource;
 use MoonShine\Support\ListOf;
 use Throwable;
 use MoonShine\UI\Fields\Text;
-
+use MoonShine\UI\Fields\Date;
 
 /**
  * @extends IndexPage<PostResource>
@@ -30,7 +30,12 @@ class PostIndexPage extends IndexPage
     protected function fields(): iterable
     {
         return [
-            ID::make(),
+            Text::make('Published', 'published')
+                ->changePreview(fn (?bool $v) => (bool) $v ? '✅' : '❌')
+                ->sortable(),
+            Date::make('Date', 'created_at')
+                ->format('d.m.Y')
+                ->sortable(),
             Text::make('Title', 'title')
         ];
     }

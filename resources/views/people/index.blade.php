@@ -1,6 +1,6 @@
 @extends('layouts.web')
 
-@section('title', __('practices.title') )
+@section('title', __('common.people') . ' | SSD Partners' )
 @section('description', '')
 
 @section('content')
