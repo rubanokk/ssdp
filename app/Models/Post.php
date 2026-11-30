@@ -5,11 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Translatable\HasTranslations;
 use Cviebrock\EloquentSluggable\Sluggable;
+use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\HasMedia;
 
-class Post extends Model
+class Post extends Model implements HasMedia
 {
     use HasTranslations;
     use Sluggable;
+    use InteractsWithMedia;
 
     public array $translatable = ['title', 'content'];
 
@@ -30,5 +33,12 @@ class Post extends Model
     protected function casts(): array
     {
         return ['published' => 'boolean'];
+    }
+
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection('attachment')
+            ->acceptsMimeTypes(['application/pdf'])
+            ->singleFile();
     }
 }

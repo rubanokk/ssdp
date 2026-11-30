@@ -18,7 +18,9 @@ use MoonShine\UI\Fields\Checkbox;
 use MoonShine\UI\Fields\Date;
 use Throwable;
 use VI\MoonShineSpatieTranslatable\Fields\Translatable;
-
+use VI\MoonShineSpatieMediaLibrary\Fields\MediaLibrary;
+use MoonShine\UI\Components\Link;
+use MoonShine\UI\Components\Thumbnails;
 /**
  * @extends FormPage<PostResource>
  */
@@ -36,9 +38,8 @@ class PostFormPage extends FormPage
                     ->priorityLanguages(['en', 'ru']),
                 Translatable::make('Content', 'content')->tinyMce()->priorityLanguages(['en', 'ru']),
                 Checkbox::make('Published', 'published'),
-                Date::make('Date', 'created_at')
-
-                // TinyMce::make('Текст', 'content')->locale('ru')->addOption('sandbox_iframes_exclusions', 'vkvideo.ru'),
+                Date::make('Date', 'created_at'),
+                MediaLibrary::make('Pdf', 'attachment')->removable()->customView('admin.fields.media-file'),
             ]),
         ];
     }
