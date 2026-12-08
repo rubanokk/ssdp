@@ -37,7 +37,10 @@ class Post extends Model implements HasMedia
 
     public function registerMediaCollections(): void
     {
-        $this->addMediaCollection('attachment')
+        $this->addMediaCollection('attachment_en')
+            ->acceptsMimeTypes(['application/pdf'])
+            ->singleFile();
+        $this->addMediaCollection('attachment_ru')
             ->acceptsMimeTypes(['application/pdf'])
             ->singleFile();
     }

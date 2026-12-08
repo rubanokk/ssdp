@@ -19,16 +19,35 @@
 </div>
 <div class="max-w-300 mx-auto px-4 lg:px-0">
     <div class="max-w-180 mt-8 content-text">{!! $post->content !!}</div>
-    @if (!$post->getMedia('attachment')->isEmpty())
-    <div class="mt-8">
-        <a href="{{ $post->getMedia('attachment')[0]->getUrl() }}" target="_blank">
-            <svg class="icon-svg h-10 w-10">
-                <use xlink:href="#icon-pdf" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
-            </svg>
-        </a>
-
+    <div class="flex items-start gap-4 mt-8">
+        @if (!$post->getMedia('attachment_' . app()->getLocale())->isEmpty())
+        <div class="border border-(--primary-red) p-2">
+            <a href="{{ $post->getMedia('attachment_' . app()->getLocale())[0]->getUrl() }}" target="_blank">
+                <svg class="icon-svg h-8 w-8">
+                    <use xlink:href="#icon-pdf" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                </svg>
+            </a>
+        </div>
+        @endif
+        <div id="share" class="relative">
+            <div id="share-toggle" class="border border-(--primary-red) px-3 py-3">
+                <svg class="w-6 h-6">
+                    <use xlink:href="#icon-share" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+                </svg>
+            </div>
+            <div id="share-links" class="hidden border border-(--primary-red) p-2 flex absolute top-12 left-0 bg-white">
+                <div class="shareon flex">
+                    <a class="copy-url"></a>
+                    <a class="telegram" title="Telegram" aria-label="Поделиться в Telegram"></a>
+                    <a class="whatsapp" title="WhatsApp" aria-label="Поделиться в WhatsApp"></a>
+                </div>
+                <a id="share-max" class="w-9 h-9 p-2 m-0.75 rounded-[3px] bg-[#17181c]" target="_blank"
+                    rel="noopener noreferrer">
+                    <img src="/images/max.svg" alt="">
+                </a>
+            </div>
+        </div>
     </div>
-    @endif
 </div>
 
 

@@ -22,9 +22,10 @@ return [
     'privary_btn' => 'Accept',
     'read_about_our_firm' => 'Read about us',
     'read_more' => 'Read more',
-    'people' => 'Our team',
+    'people' => 'Our Team',
     'all_publications' => 'All publications',
     'address_russia' => '119435, Moscow, Malaya Pirogovskaya Street, 13, building 1, P13, office 303',
     'address_tamchy' => '1, Tamchy Special Financial Investment Territory, M0001, Tamchy, Kyrgyz Republic',
-
+    'download' => 'Download',
+    'share' => 'Share',
 ];

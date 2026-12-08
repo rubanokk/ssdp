@@ -37,7 +37,7 @@
         </div>
 
         <div class="py-8 border-t border-[#B3C1C8] text-center text-[#6e768a]">
-            Copyright © 2009–2026 SSD Partners. All&nbsp;Rights Reserved.
+            Copyright © 2026 SSD Partners. All&nbsp;Rights Reserved.
         </div>
     </div>
 </footer>

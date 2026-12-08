@@ -39,7 +39,8 @@ class PostFormPage extends FormPage
                 Translatable::make('Content', 'content')->tinyMce()->priorityLanguages(['en', 'ru']),
                 Checkbox::make('Published', 'published'),
                 Date::make('Date', 'created_at'),
-                MediaLibrary::make('Pdf', 'attachment')->removable()->customView('admin.fields.media-file'),
+                MediaLibrary::make('PDF (en)', 'attachment_en')->removable()->customView('admin.fields.media-file'),
+                MediaLibrary::make('PDF (ru)', 'attachment_ru')->removable()->customView('admin.fields.media-file'),
             ]),
         ];
     }
